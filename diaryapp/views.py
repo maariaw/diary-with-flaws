@@ -17,14 +17,14 @@ def viewDiary(request):
 
 def viewDiaryPage(request, diarypage_id):
     diarypage = get_object_or_404(DiaryPage, pk=diarypage_id)
-    # A01:2021 – Broken Access Control
+    # FLAW 3: A01:2021 – Broken Access Control
     # if DiaryPage.owner != request.user:
     #     return HttpResponseForbidden("This is not your diary page!")
 
     return render(request, 'diaryapp/page.html', {'diarypage': diarypage})
 
 def addDiaryPage(request):
-    # A09:2021 – Security Logging and Monitoring Failures
+    # FLAW 2: A09:2021 – Security Logging and Monitoring Failures
     # if request.user.id == None:
     #     logger.warning("There's no user attached to request")
     content = request.GET.get('content', '')
@@ -34,7 +34,7 @@ def addDiaryPage(request):
     else:
         newDiaryPage = DiaryPage.objects.create(owner=request.user, content=content, date=date)
     newDiaryPage.save()
-    # Missing csrf protection
+    # FLAW 1: Missing csrf protection
     # if request.method == 'POST':
     #     content = request.POST.get('content', '')
     #     date = request.POST.get('date', '')
