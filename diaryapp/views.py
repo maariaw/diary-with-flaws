@@ -4,10 +4,9 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login
 from .models import DiaryPage
 from datetime import date
-# A09:2021 – Security Logging and Monitoring Failures
-# import logging
+import logging
 
-# logger = logging.getLogger(__name__)
+logger = logging.getLogger(__name__)
 
 def viewDiary(request):
     all_pages = DiaryPage.objects.filter(owner=request.user).order_by('-date')
