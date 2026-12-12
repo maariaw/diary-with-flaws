@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>No Regrets Diary</title>
+    </head>
+
+
+    <body>
+
+        <table>
+		<tr>
+		<th style="text-align:left">Username: <td>{{user.username}} 
+		</table>
+
+        <form action='logout/' method="POST">
+			{% csrf_token %}
+            <input type="submit" value="Logout"/>
+        </form>
+
+        <a href="/">Today</a>
+        <br/>
+        <a href="/browse">Full diary</a>
+        
+		<h1>{{diarypage.date}}</h1>
+        <p>
+            {{diarypage.content}}
+        </p>
+
+
+    </body>
+
+</html>

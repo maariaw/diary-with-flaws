@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>No Regrets Diary</title>
+    </head>
+
+
+    <body>
+		<h1>No Regrets Diary</h1>
+
+        <table>
+		<tr>
+		<th style="text-align:left">Username: <td>{{user.username}} 
+		</table>
+
+
+        <form action='logout/' method="POST">
+			{% csrf_token %}
+            <input type="submit" value="Logout"/>
+        </form>
+
+
+        <h2>Write a new diary page</h2>
+
+        <form action='add/' method="POST">
+            {% csrf_token %}
+            <input type="date" name="date"/><br/>
+			<textarea maxlength=5000 name="content" required></textarea><br/>
+            <input type="submit" value="Send"/>
+        </form>
+
+        <br/>
+        <a href="/browse">Full diary</a><br/>
+
+        <h2>Today's diary</h2>
+
+        <ul>
+		{% for d in diarypages %}
+
+        <p>{{d.content}}</p>
+        <br/>
+
+		{% endfor %}
+		</ul>
+    </body>
+</html>

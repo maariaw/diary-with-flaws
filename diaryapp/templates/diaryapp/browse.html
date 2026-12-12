@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>No Regrets Diary</title>
+    </head>
+
+
+    <body>
+        <table>
+		<tr>
+		<th style="text-align:left">Username: <td>{{user.username}} 
+		</table>
+
+
+        <form action='logout/' method="POST">
+			{% csrf_token %}
+            <input type="submit" value="Logout"/>
+        </form>
+        <a href="/">Today</a>
+
+		<h1>Your Diary Pages</h1>
+
+		<ul>
+		{% for d in diarypages %}
+
+		<li>
+            <a href="{% url 'view_page' d.id %}">{{d.date}}: {{d.content}}...</a>
+		</li>
+
+		{% endfor %}
+		</ul>
+
+    </body>
+
+</html>
