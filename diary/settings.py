@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
+from decouple import config
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -21,6 +22,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-_7ld*8@d8ei-m0&=$4w_e-f0ffa2smqmttcbxc(76-$iv%q=m+'
+# A02:2021 – Cryptographic Failures
+# SECRET_KEY = config('SECRET_KEY', default='django-insecure-fallback-key-for-local-testing')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -71,6 +74,11 @@ WSGI_APPLICATION = 'diary.wsgi.application'
 
 LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/'
+
+# A07:2021 – Identification and Authentication Failures
+# Session cookie is not invalidated when user logs out
+SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
+# SESSION_ENGINE = 'django.contrib.sessions.backends.db'
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases

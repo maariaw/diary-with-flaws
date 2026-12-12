@@ -22,8 +22,10 @@
 
         <h2>Write a new diary page</h2>
 
-        <form action='add/' method="POST">
-            {% csrf_token %}
+        <!-- Changes required for csrf protection -->
+        <!-- <form action='add/' method="POST">
+            {% csrf_token %} -->
+        <form action='add/' method="GET">
             <input type="date" name="date"/><br/>
 			<textarea maxlength=5000 name="content" required></textarea><br/>
             <input type="submit" value="Send"/>
